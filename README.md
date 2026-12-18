@@ -23,7 +23,6 @@ Backup of a working Klipper setup for a Creality Ender 3 v2 with:
 | `macros.cfg` | Custom macros (START_PRINT, END_PRINT, PID tune, M600, ...) |
 | `adxl345.cfg` | MPU9250 accelerometer + resonance tester (**disabled** in printer.cfg, re-enable to re-tune) |
 | `moonraker.conf` | Moonraker server config (port 7125, Mainsail/timelapse update managers) |
-| `timelapse.cfg` | Symlink → `/home/pi/moonraker-timelapse/...` (resolves once Moonraker-Timelapse is installed via KIAUH as user `pi`) |
 | `Klipper 0.4 - Ender3v2.orca_printer` | OrcaSlicer printer/filament/process bundle |
 | `.moonraker.conf.bkp` | Old backup, not used |
 
@@ -72,7 +71,6 @@ Then **edit `moonraker.conf`**:
 KIAUH's default layout (`~/klipper_config` + `~/gcode_files`) already matches this config:
 
 - **`mainsail.cfg`** — `virtual_sdcard` points to `/home/pi/gcode_files`: correct if your user is `pi`. If your username differs, change it; if you installed with the newer `printer_data` structure, use `~/printer_data/gcodes` instead.
-- **`timelapse.cfg`** symlink → `/home/pi/moonraker-timelapse/...`: only resolves if installed as user `pi` (see step 7).
 
 ### 4. Set the MCU serial port
 
@@ -111,7 +109,7 @@ Open Mainsail (`http://<pi-ip>` — KIAUH serves it on port 80) → check the co
 
 ### 7. Optional: timelapse
 
-In KIAUH's menu: **Install → Moonraker-Timelapse** (installs to `~/moonraker-timelapse`, which makes this repo's symlink resolve). Then uncomment `[include timelapse.cfg]` in `printer.cfg`.
+In KIAUH's menu: **Install → Moonraker-Timelapse** (installs to `~/moonraker-timelapse`), then add `[include /home/pi/moonraker-timelapse/klipper_macro/timelapse.cfg]` to `printer.cfg`.
 
 ## First-run checklist
 
