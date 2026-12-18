@@ -24,6 +24,7 @@ Backup of a working Klipper setup for a Creality Ender 3 v2 with:
 | `adxl345.cfg` | MPU9250 accelerometer + resonance tester (**disabled** in printer.cfg, re-enable to re-tune) |
 | `moonraker.conf` | Moonraker server config (port 7125, Mainsail/timelapse update managers) |
 | `Klipper 0.4 - Ender3v2.orca_printer` | OrcaSlicer printer/filament/process bundle |
+| `klipper.bin` | Klipper firmware binary for the 4.2.7 board (the build flashed on the printer) |
 | `.moonraker.conf.bkp` | Old backup, not used |
 
 > ⚠️ These files were tuned on one specific machine. The BLTouch offsets, Z offset (`1.463`), bed mesh, input shaper (mzv X @ 47.2 Hz, ei Y @ 43.8 Hz) and PID values are machine-specific — re-calibrate after installing on different hardware.
@@ -97,7 +98,7 @@ Clock Reference: 8 MHz crystal
 Communication interface: USART1 (on PA10/PA9)   # the CH340 USB port
 ```
 
-Flash the resulting `klipper.bin` with the Ender 3 v2 standard SD-card method (rename to `firmware.bin`, insert card, reboot).
+Flash the resulting `klipper.bin` with the Ender 3 v2 standard SD-card method (rename to `firmware.bin`, insert card, reboot). The exact build used on this printer is included in this repo as `klipper.bin` — you can flash it directly by renaming it to `firmware.bin`.
 
 ### 6. Start it
 
